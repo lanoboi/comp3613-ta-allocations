@@ -1,4 +1,4 @@
-"""Seed HOD, TAs, courses, experience, and department budget."""
+"""Seed HOD, staff user, TAs, courses, experience, and department budget."""
 
 from __future__ import annotations
 
@@ -34,6 +34,14 @@ def seed(*, reset: bool = False) -> None:
                 email="hod@example.com",
                 password=encrypt_password("hod-dev"),
                 role="hod",
+            )
+        )
+        session.add(
+            User(
+                username="staff",
+                email="staff@example.com",
+                password=encrypt_password("staff-dev"),
+                role="staff",
             )
         )
 
