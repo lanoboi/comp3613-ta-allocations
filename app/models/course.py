@@ -10,3 +10,4 @@ class Course(SQLModel, table=True):
     code: str = Field(index=True, unique=True)
     title: str
     budgeted_hours: int
+    special_needs: str = Field(default="")

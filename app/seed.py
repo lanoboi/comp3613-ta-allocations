@@ -36,6 +36,7 @@ def seed(*, reset: bool = False) -> None:
                 role="hod",
             )
         )
+
         session.add(
             User(
                 username="staff",
@@ -52,12 +53,12 @@ def seed(*, reset: bool = False) -> None:
         ]:
             session.add(Ta(name=name, email=email, skills=skills))
 
-        for code, title, hours in [
-            ("COMP3613", "Software Engineering II", 30),
-            ("COMP2602", "Databases", 20),
-            ("COMP1601", "Intro Programming", 15),
+        for code, title, hours, needs in [
+            ("COMP3613", "Software Engineering II", 30, "group project marking"),
+            ("COMP2602", "Databases", 20, "lab supervision"),
+            ("COMP1601", "Intro Programming", 15, ""),
         ]:
-            session.add(Course(code=code, title=title, budgeted_hours=hours))
+            session.add(Course(code=code, title=title, budgeted_hours=hours, special_needs=needs))
         session.commit()
 
         # Alex experienced on COMP3613; Blair on COMP2602
